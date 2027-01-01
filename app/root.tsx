@@ -50,15 +50,15 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!";
-  let details = "An unexpected error occurred.";
+  let message = "Ошибка";
+  let details = "Не удалось открыть отчёт. Попробуйте позже.";
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
+    message = error.status === 404 ? "404" : "Ошибка";
     details =
       error.status === 404
-        ? "The requested page could not be found."
+        ? "Отчёт не найден. Проверьте ссылку."
         : error.statusText || details;
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     details = error.message;

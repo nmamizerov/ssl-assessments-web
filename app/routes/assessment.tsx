@@ -4,13 +4,22 @@ import ClientChart from "../components/ClientChart";
 import Rec from "../components/Rec";
 import "./assessment.css";
 
+// Отчёт отдаёт бэкенд админки курсов: публичный адрес, только по коду из ссылки.
+const API_URL = (
+  process.env.ASSESSMENTS_API_URL || "https://api.courses.admin.skillslab.center/api/v1/assessments"
+).replace(/\/+$/, "");
+
 export async function loader({ params }: Route.LoaderArgs) {
   const response = await fetch(
-    `https://api.university.skillslab.center/api/tests/main_data/?slug=${params.slug}`,
+    `${API_URL}/${encodeURIComponent(params.slug)}/`,
   );
-  const data = await response.json();
-
-  return { data };
+  if (response.status === 404) {
+    throw new Response("Отчёт не найден", { status: 404 });
+  }
+  if (!response.ok) {
+    throw new Response("Отчёт временно недоступен", { status: 502 });
+  }
+  return { data: await response.json() };
 }
 
 export default function AssessmentPage({ loaderData }: Route.ComponentProps) {
@@ -116,7 +125,7 @@ export default function AssessmentPage({ loaderData }: Route.ComponentProps) {
             <div className="flex flex-1 items-center mb-2 md:mb-0">
               <div className="flex items-center flex-1 mr-5">
                 <img
-                  src={`https://api.university.skillslab.center${cat.icon}`}
+                  src={cat.icon}
                   alt=""
                   className="w-6 mr-2"
                 />
@@ -321,7 +330,7 @@ export default function AssessmentPage({ loaderData }: Route.ComponentProps) {
                       />
                     </div>
                     <img
-                      src={`https://api.university.skillslab.center${skill?.img}`}
+                      src={skill?.img}
                       className="mt-2 w-full"
                       alt=""
                     />
