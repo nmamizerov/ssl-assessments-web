@@ -203,21 +203,20 @@ export default function AssessmentPage({ loaderData }: Route.ComponentProps) {
       )}
 
       {/* Плашка с промокодом */}
-      {/* {hoursLeft > 0 && ( */}
-      <div className="bg-gradient-to-r from-orange-50 to-red-50 border-l-4 border-orange-500 rounded-lg p-4 mb-6 shadow-sm">
-        <div className="flex items-center">
-          <svg
-            className="w-6 h-6 text-orange-500 mr-3 flex-shrink-0 animate-pulse"
-            fill="currentColor"
-            viewBox="0 0 20 20"
-          >
-            <path
-              fillRule="evenodd"
-              d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
-              clipRule="evenodd"
-            />
-          </svg>
-          {mainData?.result?.data?.["meta.code"]?.trim() && (
+      {mainData?.result?.data?.["meta.code"]?.trim() && (
+        <div className="bg-gradient-to-r from-orange-50 to-red-50 border-l-4 border-orange-500 rounded-lg p-4 mb-6 shadow-sm">
+          <div className="flex items-center">
+            <svg
+              className="w-6 h-6 text-orange-500 mr-3 flex-shrink-0 animate-pulse"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fillRule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                clipRule="evenodd"
+              />
+            </svg>
             <p className="text-gray-800 font-medium">
               <span className="inline-flex items-center  text-orange-800 font-bold px-2 py-1 rounded mr-2">
                 🔥 Осталось {hoursLeft}{" "}
@@ -230,10 +229,9 @@ export default function AssessmentPage({ loaderData }: Route.ComponentProps) {
               на скидку <span className="font-bold text-red-600">15%</span> на
               курс
             </p>
-          )}
+          </div>
         </div>
-      </div>
-      {/* )} */}
+      )}
 
       {/* Главная навигация */}
       <nav className="flex md:flex-row flex-col gap-2 my-10">
